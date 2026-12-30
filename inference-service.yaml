@@ -1,10 +1,12 @@
-# InferenceService for the DistilGPT2 text generation model.
+# InferenceService for the fine-tuned DistilGPT2 model.
 #
-# This tells KServe to deploy our model using the custom ServingRuntime.
+# Deploys using the built-in vLLM serving runtime in RHOAI 3.5.
 # RawDeployment mode creates a simple Deployment (no Knative/serverless).
 #
-# Since the model weights are baked into the container image,
-# no external storage (S3/PVC) is needed — no storageUri required.
+# The model files are stored as an OCI artifact in quay.io.
+# vLLM downloads and loads them at startup using storageUri.
+#
+# IMPORTANT: Replace USERNAME with your actual quay.io username.
 #
 # After applying, the model appears in:
 #   RHOAI Dashboard → Data Science Projects → gen-ai-demo → Models
@@ -24,5 +26,6 @@ spec:
   predictor:
     model:
       modelFormat:
-        name: custom-genai
-      runtime: text-gen-distilgpt2-runtime
+        name: vLLM
+      runtime: vllm-serving-runtime
+      storageUri: "oci://quay.io/USERNAME/distilgpt2-finetuned:v1"
