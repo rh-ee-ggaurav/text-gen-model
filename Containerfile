@@ -4,13 +4,13 @@
 # tokenizer, and config. vLLM downloads these files from the
 # registry at startup using the storageUri in the InferenceService.
 #  1. Server image — contains the actual running software (like vLLM) that starts up, listens on a port, and handles API requests. RHOAI already
-     provides this as the built-in vLLM serving runtime. We don't need to build it.
-  2. Model image (what we're building) — just a "storage box" containing the model files (weights, tokenizer, config). It doesn't run anything.
-     vLLM downloads the files from this image at startup and loads them into memory.
+#     provides this as the built-in vLLM serving runtime. We don't need to build it.
+#  2. Model image (what we're building) — just a "storage box" containing the model files (weights, tokenizer, config). It doesn't run anything.
+#     vLLM downloads the files from this image at startup and loads them into memory.
 
-  Think of it like this:
-  - Server image = the restaurant kitchen (cooks and serves food)
-  - Model image = the grocery delivery (just the ingredients)
+ # Think of it like this:
+ # - Server image = the restaurant kitchen (cooks and serves food)
+ # - Model image = the grocery delivery (just the ingredients)
 # Same pattern as the RHOAI course (serving-modelregistry lab).
 #
 # Build and push:
