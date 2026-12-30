@@ -1,0 +1,44 @@
+# Custom ServingRuntime for the DistilGPT2 text generation model.
+#
+# A ServingRuntime tells RHOAI HOW to serve a model — which container
+# image to use, what ports, and resource limits.
+#
+# This runtime uses our custom FastAPI server (quay.io/USERNAME/text-gen-model)
+# which already has the model weights baked into the image.
+#
+# Add this to RHOAI via:
+#   RHOAI Dashboard → Settings → Model resources and operations → Serving runtimes
+#   → Add serving runtime → Select API protocol: REST
+#   → Select model type: Generative model → Upload this file
+#
+# IMPORTANT: Replace USERNAME with your actual quay.io username before pasting.
+#
+apiVersion: serving.kserve.io/v1alpha1
+kind: ServingRuntime
+metadata:
+  name: text-gen-distilgpt2-runtime
+  labels:
+    opendatahub.io/dashboard: "true"
+  annotations:
+    openshift.io/display-name: "DistilGPT2 Text Generation Runtime"
+spec:
+  supportedModelFormats:
+    - name: custom-genai
+      autoSelect: true
+  multiModel: false
+  containers:
+    - name: kserve-container
+      image: quay.io/USERNAME/text-gen-model:latest
+      ports:
+        - containerPort: 8080
+          protocol: TCP
+      env:
+        - name: MODEL_PATH
+          value: /mnt/models/distilgpt2
+      resources:
+        requests:
+          cpu: "1"
+          memory: 2Gi
+        limits:
+          cpu: "2"
+          memory: 4Gi

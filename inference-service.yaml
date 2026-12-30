@@ -1,0 +1,28 @@
+# InferenceService for the DistilGPT2 text generation model.
+#
+# This tells KServe to deploy our model using the custom ServingRuntime.
+# RawDeployment mode creates a simple Deployment (no Knative/serverless).
+#
+# Since the model weights are baked into the container image,
+# no external storage (S3/PVC) is needed — no storageUri required.
+#
+# After applying, the model appears in:
+#   RHOAI Dashboard → Data Science Projects → gen-ai-demo → Models
+#
+# Apply with:
+#   oc apply -f inference-service.yaml
+#
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: text-gen-model
+  labels:
+    opendatahub.io/dashboard: "true"
+  annotations:
+    serving.kserve.io/deploymentMode: RawDeployment
+spec:
+  predictor:
+    model:
+      modelFormat:
+        name: custom-genai
+      runtime: text-gen-distilgpt2-runtime

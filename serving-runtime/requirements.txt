@@ -1,0 +1,6 @@
+# transformers: HuggingFace library for loading and running AI models
+transformers==4.36.2
+# fastapi: REST API framework — serves the OpenAI-compatible endpoints
+fastapi==0.104.1
+# uvicorn: ASGI server that runs the FastAPI application
+uvicorn[standard]==0.24.0
